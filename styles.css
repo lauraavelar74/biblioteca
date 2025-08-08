@@ -1,271 +1,444 @@
 :root {
-    --font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fonte padrão */
-    --pink-light: #ffa1b4; /* Rosa claro */
-    --pink-bg: #ffc9df; /* Fundo rosa claro */
-    --pink-bg-light: #ffcce0; /* Fundo rosa muito claro */
-    --pink-vibrant: rgb(253,212,225); /* Rosa vibrante */
-    --pink-dark: rgba(219,112,147,0.95); /* Rosa escuro/transparente */
-    --pink-border: #ffc1e3; /* Borda rosa clara */
-    --shadow-pink: rgba(255,105,180,0.7); /* Sombra rosa */
-    --black: #000; /* Preto */
-    --white: #fff; /* Branco */
-    --red: #e74c3c; /* Vermelho */
-    --red-dark: #c0392b; /* Vermelho escuro */
+    --font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fonte padrão do sistema */
+    --pink-light: #ffa1b4; /* Rosa claro para fundos e elementos */
+    --pink-bg: #ffc9df; /* Fundo rosa claro principal */
+    --pink-bg-light: #fd0065; /* Rosa ainda mais claro para variações */
+    --pink-vibrant: rgb(253,212,225); /* Rosa vibrante para destaque */
+    --pink-dark: rgba(219,112,147,0.95); /* Rosa escuro semi-transparente para hover e efeitos */
+    --pink-border: #ffc1e3; /* Rosa para bordas suaves */
+    --shadow-pink: rgba(255,105,180,0.7); /* Sombra em tom rosa */
+    --black: #000; /* Preto para textos */
+    --white: #ffc9df; /* Branco com tom rosa para fundos */
+    --red: #e74c3c; /* Vermelho para botões de alerta/excluir */
+    --red-dark: #c0392b; /* Vermelho escuro para hover de botões de alerta */
   }
   
-  *{box-sizing:border-box;} /* Padding/border inclusos na largura/altura */
+  /* Garante que padding e border sejam incluídos dentro da largura e altura dos elementos */
+  * {
+    box-sizing: border-box;
+  }
   
   body {
-    font-family: var(--font); /* Fonte padrão */
-    margin:0; padding:0; /* Remove margens e paddings */
-    min-height:100vh; /* Altura mínima da viewport */
-    display:flex; /* Layout flex */
-    background: var(--pink-bg-light); /* Fundo rosa claro */
-    color: var(--black); /* Cor do texto */
+    font-family: var(--font); /* Aplica a fonte padrão definida */
+    margin: 0; /* Remove margem padrão */
+    padding: 0; /* Remove padding padrão */
+    min-height: 100vh; /* Garante que o corpo ocupe toda altura da tela */
+    display: flex; /* Layout flexível para sidebar + conteúdo */
+    background: var(--pink-bg); /* Fundo rosa claro para todo o body */
+    color: var(--black); /* Texto preto padrão */
   }
   
-  /* Sidebar lateral */
+  /* Sidebar lateral fixa */
   .sidebar {
-    width:240px; /* Largura fixa */
+    width: 240px; /* Largura fixa */
     background: var(--pink-light); /* Fundo rosa claro */
-    padding:30px 15px; /* Espaçamento interno */
-    display:flex; flex-direction:column; align-items:center; /* Flex coluna e centraliza */
-    box-shadow: 3px 0 15px var(--shadow-pink); /* Sombra lateral */
+    padding: 30px 15px; /* Espaçamento interno em cima/baixo e laterais */
+    display: flex; /* Usar flexbox para organizar itens */
+    flex-direction: column; /* Empilhar itens verticalmente */
+    align-items: center; /* Centraliza horizontalmente os itens */
+    box-shadow: 3px 0 15px var(--shadow-pink); /* Sombra na borda direita */
   }
   
   /* Mensagem "Bem Vindo" na sidebar */
   .sidebar .mensagem-bemvindo {
-    font-size:32px; font-style:italic; font-weight:700; /* Fonte grande, itálico, negrito */
-    color: var(--white); text-align:center; line-height:1.5; /* Cor branca, centralizado, espaçamento */
-    margin-bottom:40px; letter-spacing:2px; user-select:none; /* Espaço, espaçamento letras, não selecionável */
+    font-size: 32px; /* Texto grande */
+    font-style: italic; /* Itálico */
+    font-weight: 700; /* Negrito forte */
+    color: var(--white); /* Cor branca */
+    text-align: center; /* Centraliza o texto */
+    line-height: 1.5; /* Espaçamento entre linhas */
+    margin-bottom: 40px; /* Espaço abaixo */
+    letter-spacing: 2px; /* Espaçamento entre letras */
+    user-select: none; /* Impede seleção do texto */
   }
   
-  /* Título h2 da sidebar */
+  /* Título secundário da sidebar */
   .sidebar h2 {
-    font-size:24px; margin-bottom:-10px; color: var(--black); /* Fonte média, margem negativa */
-    font-weight:460; letter-spacing:8px; text-align:center; width:100%; /* Espaçamento e alinhamento */
+    font-size: 24px; /* Tamanho médio */
+    margin-bottom: -10px; /* Margem negativa para aproximar do próximo conteúdo */
+    color: var(--black); /* Cor preta */
+    font-weight: 460; /* Peso de fonte personalizado */
+    letter-spacing: 8px; /* Espaçamento maior entre letras */
+    text-align: center; /* Centralizado */
+    width: 100%; /* Ocupa toda a largura da sidebar */
   }
   
-  /* Formulários na sidebar */
+  /* Formulários dentro da sidebar */
   .sidebar form {
-    width:100%; margin-bottom:0; /* Ocupa toda largura, sem margem */
+    width: 100%; /* Ocupa toda largura disponível */
+    margin-bottom: 0; /* Sem margem inferior */
   }
   
-  /* Botões da sidebar */
+  /* Botões na sidebar */
   .sidebar button {
-    width:100%; padding:19px 5px; font-size:16px; font-weight:450; /* Largura total, padding e fonte */
-    background: var(--pink-vibrant); color: var(--black); border:none; /* Cor e estilo */
-    border-radius:120px; cursor:pointer; /* Bordas arredondadas e cursor */
-    transition: background-color 0.3s ease, box-shadow 0.3s ease; /* Transições suaves */
-    box-shadow:0 5px 12px rgba(0,0,0,0.26); /* Sombra leve */
+    width: 100%; /* Largura total do container */
+    padding: 19px 5px; /* Espaçamento interno vertical e horizontal */
+    font-size: 16px; /* Tamanho da fonte */
+    font-weight: 450; /* Peso da fonte */
+    background: var(--pink-vibrant); /* Fundo rosa vibrante */
+    color: var(--black); /* Texto preto */
+    border: none; /* Sem borda */
+    border-radius: 120px; /* Bordas arredondadas (forma de pílula) */
+    cursor: pointer; /* Cursor de clique */
+    transition: background-color 0.3s ease, box-shadow 0.3s ease; /* Transições suaves para cor e sombra */
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.26); /* Sombra leve */
   }
   
-  /* Hover nos botões da sidebar */
+  /* Efeito hover nos botões da sidebar */
   .sidebar button:hover {
-    background: var(--pink-dark); box-shadow:0 7px 15px var(--pink-dark); /* Cor e sombra mais fortes */
+    background: var(--pink-dark); /* Fundo rosa escuro */
+    box-shadow: 0 7px 15px var(--pink-dark); /* Sombra mais intensa */
   }
   
-  /* Conteúdo principal */
+  /* Conteúdo principal ao lado da sidebar */
   .main-content {
-    flex:1; display:flex; flex-direction:column; justify-content:flex-start; /* Flex e alinhamento */
-    align-items:center; padding:50px 40px; background: var(--pink-bg); /* Padding e fundo */
-    overflow-x:auto; max-width:1000px; margin:0 auto; text-align:left; /* Scroll e centralização */
+    flex: 1; /* Ocupa todo espaço restante */
+    display: flex; /* Usa flexbox */
+    flex-direction: column; /* Empilha verticalmente */
+    justify-content: flex-start; /* Alinha ao topo */
+    align-items: center; /* Centraliza horizontalmente */
+    padding: 50px 40px; /* Espaçamento interno */
+    background: var(--pink-bg); /* Fundo rosa claro */
+    overflow-x: auto; /* Scroll horizontal caso necessário */
+    max-width: 5000px; /* Largura máxima ampla */
+    margin: 10px auto; /* Centraliza horizontalmente e espaça verticalmente */
+    text-align: left; /* Texto alinhado à esquerda */
   }
   
-  /* Títulos h1 e h2 gerais */
-  h1,h2 {
-    margin-bottom:30px; font-size:48px; font-weight:460; /* Margem e tamanho */
-    color: var(--black); text-align:center; text-shadow:1px 1px 4px #00000046; /* Cor e sombra */
+  /* Títulos principais h1 e h2 */
+  h1, h2 {
+    margin-bottom: 30px; /* Espaço abaixo */
+    font-size: 48px; /* Tamanho grande */
+    font-weight: 460; /* Peso personalizado */
+    color: var(--black); /* Cor preta */
+    text-align: center; /* Centralizado */
+    text-shadow: 1px 1px 4px #00000046; /* Sombra leve no texto */
   }
   
-  /* Formulários com classes específicas */
-  form.cadastro-aluno, form.cadastro-livro,
-  form.cadastro-emprestimo, form.form-emprestimo, #emprestimo {
-    background:#ffacc4; padding:20px 40px; border-radius:20px; /* Fundo, padding e borda */
-    box-shadow:0 10px 30px rgba(255,105,180,0.169); width:100%; max-width:506px; /* Sombra e tamanho */
-    display:flex; flex-direction:column; /* Flex coluna */
+  /* Formulários com classes específicas de cadastro */
+  form.cadastro-aluno,
+  form.cadastro-livro,
+  form.cadastro-emprestimo,
+  form.form-emprestimo,
+  #emprestimo {
+    background: #ffacc4; /* Fundo rosa médio */
+    padding: 20px 40px; /* Espaçamento interno */
+    border-radius: 20px; /* Bordas arredondadas */
+    box-shadow: 0 10px 30px rgba(255, 105, 180, 0.169); /* Sombra rosa suave */
+    width: 100%; /* Largura total do container pai */
+    max-width: 506px; /* Limita largura máxima */
+    display: flex; /* Usa flexbox */
+    flex-direction: column; /* Empilha verticalmente */
   }
   
-  /* Labels dos formulários */
-  form.cadastro-aluno label, form.cadastro-livro label,
-  form.cadastro-emprestimo label, form.form-emprestimo label {
-    font-weight:490; margin:15px 0 0 0; color: var(--black); /* Fonte, margem e cor */
+  /* Labels dos formulários de cadastro */
+  form.cadastro-aluno label,
+  form.cadastro-livro label,
+  form.cadastro-emprestimo label,
+  form.form-emprestimo label {
+    font-weight: 490; /* Peso da fonte */
+    margin: 15px 0 0 0; /* Espaço acima */
+    color: var(--black); /* Cor preta */
   }
   
-  /* Inputs, selects e textareas agrupados para evitar repetição */
-  form.cadastro-aluno input, form.cadastro-livro input,
-  form.cadastro-emprestimo input, form.form-emprestimo input,
-  form.cadastro-aluno select, form.cadastro-livro select,
-  form.cadastro-emprestimo select, form.form-emprestimo select,
-  form.cadastro-aluno textarea, form.cadastro-livro textarea,
-  form.cadastro-emprestimo textarea, form.form-emprestimo textarea {
-    padding:8px 60px; border-radius:10px; border:1px solid var(--pink-border); /* Espaçamento, borda e arredondado */
-    font-size:1rem; transition:border-color 0.3s ease; outline:none; /* Fonte, transição e remove contorno */
+  /* Inputs, selects e textareas dos formulários de cadastro */
+  form.cadastro-aluno input,
+  form.cadastro-livro input,
+  form.cadastro-emprestimo input,
+  form.form-emprestimo input,
+  form.cadastro-aluno select,
+  form.cadastro-livro select,
+  form.cadastro-emprestimo select,
+  form.form-emprestimo select,
+  form.cadastro-aluno textarea,
+  form.cadastro-livro textarea,
+  form.cadastro-emprestimo textarea,
+  form.form-emprestimo textarea {
+    padding: 8px 60px; /* Espaçamento interno */
+    border-radius: 10px; /* Bordas arredondadas */
+    border: 1px solid var(--pink-border); /* Borda rosa clara */
+    font-size: 1rem; /* Tamanho da fonte */
+    transition: border-color 0.3s ease; /* Transição suave para borda */
+    outline: none; /* Remove contorno padrão ao focar */
   }
   
-  /* Foco em campos dos formulários */
-  form input:focus, form select:focus, form textarea:focus {
-    border-color:#c71585; /* Borda rosa escura */
+  /* Foco em inputs, selects e textareas */
+  form input:focus,
+  form select:focus,
+  form textarea:focus {
+    border-color: #c71585; /* Borda rosa escura no foco */
   }
   
-  /* Botões de submit */
-  form button, form input[type=submit] {
-    margin-top:30px; padding:15px 10px; background: var(--white); /* Margem, padding e fundo */
-    color: var(--black); border:none; border-radius:159px; /* Cor, borda e arredondado */
-    font-weight:490; font-size:1.3rem; cursor:pointer; /* Fonte e cursor */
-    box-shadow:0 5px 15px rgba(255,105,180,0.6); transition:0.3s ease; width:100%; /* Sombra, transição e largura */
+  /* Botões de submit nos formulários */
+  form button,
+  form input[type=submit] {
+    margin-top: 30px; /* Espaço acima */
+    padding: 15px 10px; /* Espaçamento interno */
+    background: var(--white); /* Fundo branco com tom rosa */
+    color: var(--black); /* Texto preto */
+    border: none; /* Sem borda */
+    border-radius: 159px; /* Bordas arredondadas (pílula) */
+    font-weight: 490; /* Peso da fonte */
+    font-size: 1.3rem; /* Tamanho da fonte */
+    cursor: pointer; /* Cursor de clique */
+    box-shadow: 0 5px 15px rgba(255, 105, 180, 0.6); /* Sombra rosa */
+    transition: 0.3s ease; /* Transição suave */
+    width: 100%; /* Largura total do container */
   }
   
   /* Hover nos botões de submit */
-  form button:hover, form input[type=submit]:hover {
-    background: var(--pink-dark); box-shadow:0 7px 18px var(--pink-dark); /* Cor e sombra */
+  form button:hover,
+  form input[type=submit]:hover {
+    background: var(--pink-dark); /* Fundo rosa escuro */
+    box-shadow: 0 7px 18px var(--pink-dark); /* Sombra intensa */
   }
   
   /* Oculta o link "voltar" */
-  a.voltar {display:none;}
+  a.voltar {
+    display: none;
+  }
   
-  /* Tabelas */
+  /* Estilo unificado para todas as tabelas (inclusive as de cadastro) */
   table {
-    width:100%; max-width:900px; border-collapse:collapse; background: var(--white); /* Tamanho e fundo */
-    box-shadow:0 0 15px rgba(255,105,180,0.3); border-radius:15px; overflow:hidden; /* Sombra e borda */
+    width: 100%; /* Largura total */
+    max-width: 900px; /* Largura máxima */
+    border-collapse: collapse; /* Remove espaços entre células */
+    background: var(--white); /* Fundo branco com tom rosa */
+    box-shadow: 0 0 15px rgba(255, 105, 180, 0.3); /* Sombra rosa suave */
+    border-radius: 15px; /* Bordas arredondadas */
+    overflow: hidden; /* Evita que conteúdo ultrapasse bordas */
   }
   
   /* Cabeçalho da tabela */
   thead tr {
-    background: rgb(255,144,200); color: var(--white); text-align:left; font-weight:450; /* Cor e fonte */
+    background: rgb(255, 144, 200); /* Fundo rosa */
+    color: var(--white); /* Texto branco */
+    text-align: left; /* Alinha texto à esquerda */
+    font-weight: 450; /* Peso da fonte */
   }
   
-  /* Células da tabela */
-  thead th, tbody td {
-    padding:20px 11px; border-bottom:3px solid var(--pink-border); /* Espaçamento e borda */
-    font-size:1rem; color: var(--black); /* Fonte e cor */
+  /* Células do cabeçalho e corpo */
+  thead th,
+  tbody td {
+    padding: 20px 11px; /* Espaçamento interno */
+    border-bottom: 3px solid var(--pink-border); /* Borda rosa clara abaixo */
+    font-size: 1rem; /* Tamanho da fonte */
+    color: var(--black); /* Texto preto */
   }
   
-  /* Hover nas linhas da tabela */
-  tbody tr:hover {background:#ffe1f0;} /* Fundo rosa claro */
+  /* Hover nas linhas do corpo da tabela */
+  tbody tr:hover {
+    background: #ffe1f0; /* Fundo rosa claro ao passar o mouse */
+  }
   
-  /* Botão excluir */
+  /* Botão vermelho para exclusão */
   .botao-excluir {
-    background: var(--red); color: var(--white); border:none; padding:8px 14px; /* Estilo */
-    border-radius:12px; cursor:pointer; font-weight:700; font-size:1rem; /* Arredondado e fonte */
-    box-shadow:0 5px 15px rgba(231,76,60,0.6); transition:0.3s ease; /* Sombra e transição */
+    background: var(--red); /* Fundo vermelho */
+    color: var(--white); /* Texto branco */
+    border: none; /* Sem borda */
+    padding: 8px 14px; /* Espaçamento interno */
+    border-radius: 12px; /* Bordas arredondadas */
+    cursor: pointer; /* Cursor de clique */
+    font-weight: 700; /* Negrito */
+    font-size: 1rem; /* Tamanho da fonte */
+    box-shadow: 0 5px 15px rgba(231, 76, 60, 0.6); /* Sombra vermelha */
+    transition: 0.3s ease; /* Transição suave */
   }
   
   /* Hover no botão excluir */
   .botao-excluir:hover {
-    background: var(--red-dark); box-shadow:0 7px 20px rgba(192,57,43,0.8); /* Cor e sombra */
+    background: var(--red-dark); /* Fundo vermelho escuro */
+    box-shadow: 0 7px 20px rgba(192, 57, 43, 0.8); /* Sombra mais intensa */
   }
   
-  /* Responsividade para telas menores */
-  @media(max-width:768px){
-    body {flex-direction:column;} /* Sidebar acima */
+  /* Responsividade para telas menores que 768px */
+  @media(max-width: 768px) {
+    body {
+      flex-direction: column; /* Sidebar acima do conteúdo */
+    }
     .sidebar {
-      width:100%; flex-direction:row; justify-content:space-around; /* Layout horizontal */
-      padding:20px 10px; box-shadow:none; /* Padding e sombra */
+      width: 100%; /* Sidebar ocupa toda largura */
+      flex-direction: row; /* Itens lado a lado */
+      justify-content: space-around; /* Espaça itens uniformemente */
+      padding: 20px 10px; /* Padding reduzido */
+      box-shadow: none; /* Remove sombra */
     }
     .sidebar h2 {
-      margin-bottom:0; font-size:20px; /* Fonte menor */
+      margin-bottom: 0; /* Remove margem inferior */
+      font-size: 20px; /* Fonte menor */
     }
     .sidebar form {
-      margin-bottom:0; width:auto; /* Sem margem e largura automática */
+      margin-bottom: 0; /* Remove margem inferior */
+      width: auto; /* Largura automática */
     }
     .sidebar button {
-      width:auto; padding:6px 15px; font-size:14px; /* Botões menores */
+      width: auto; /* Largura automática */
+      padding: 6px 15px; /* Padding menor */
+      font-size: 14px; /* Fonte menor */
     }
     .main-content {
-      padding:20px; /* Padding menor */
+      padding: 20px; /* Padding reduzido */
     }
     table {
-      max-width:100%; font-size:0.9rem; /* Tabela responsiva */
+      max-width: 100%; /* Tabela responsiva */
+      font-size: 0.9rem; /* Fonte menor */
     }
   }
   
   /* Caixa de sugestões autocomplete */
   .sugestoes-box {
-    border:1px solid #ccc; max-height:150px; overflow-y:auto; /* Borda e scroll */
-    position:absolute; background: var(--white); width:300px; /* Posição e tamanho */
-    z-index:1000; box-shadow:0 2px 6px rgba(0,0,0,0.2); margin-top:2px; /* Sombra e margem */
+    border: 1px solid #ccc; /* Borda cinza */
+    max-height: 150px; /* Altura máxima com scroll */
+    overflow-y: auto; /* Scroll vertical */
+    position: absolute; /* Posição absoluta para sobrepor conteúdo */
+    background: var(--white); /* Fundo branco */
+    width: 300px; /* Largura fixa */
+    z-index: 1000; /* Fica acima de outros elementos */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2); /* Sombra leve */
+    margin-top: 2px; /* Pequena margem acima */
   }
   
   /* Itens das sugestões */
   .sugestao-item {
-    padding:8px; cursor:pointer; font-family:Arial,sans-serif; /* Espaço e cursor */
+    padding: 8px; /* Espaçamento interno */
+    cursor: pointer; /* Cursor de clique */
+    font-family: Arial, sans-serif; /* Fonte padrão */
   }
   
-  /* Hover no item */
-  .sugestao-item:hover {background:#eee;} /* Fundo cinza claro */
+  /* Hover no item das sugestões */
+  .sugestao-item:hover {
+    background: #eee; /* Fundo cinza claro */
+  }
   
-  /* Container dos cards */
+  /* Container para cards (ex: livros) */
   .results {
-    display:flex; flex-wrap:wrap; gap:20px; justify-content:center; padding:10px 0; /* Flex e espaçamento */
+    display: flex; /* Layout flexível */
+    flex-wrap: wrap; /* Quebra para próxima linha */
+    gap: 20px; /* Espaço entre cards */
+    justify-content: center; /* Centraliza cards */
+    padding: 10px 0; /* Espaçamento vertical */
   }
   
   /* Card individual */
   .book-card {
-    background: var(--white); border-radius:15px; box-shadow:0 5px 15px rgba(255,105,180,0.3); /* Estilo */
-    width:180px; padding:15px; display:flex; flex-direction:column; align-items:center; text-align:center; /* Layout */
-    transition:transform 0.3s ease; /* Transição */
+    background: var(--white); /* Fundo branco */
+    border-radius: 15px; /* Bordas arredondadas */
+    box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3); /* Sombra rosa suave */
+    width: 180px; /* Largura fixa */
+    padding: 15px; /* Espaçamento interno */
+    display: flex; /* Flex para alinhar conteúdo */
+    flex-direction: column; /* Empilha verticalmente */
+    align-items: center; /* Centraliza horizontalmente */
+    text-align: center; /* Texto centralizado */
+    transition: transform 0.3s ease; /* Transição suave para hover */
   }
   
   /* Hover no card */
-  .book-card:hover {transform: translateY(-5px);} /* Eleva o card */
+  .book-card:hover {
+    transform: translateY(-5px); /* Levanta o card */
+  }
   
-  /* Imagem da capa */
+  /* Imagem da capa do livro */
   .book-card img {
-    width:128px; height:180px; object-fit:cover; border-radius:10px; margin-bottom:10px; /* Estilo da imagem */
+    width: 128px; /* Largura fixa */
+    height: 180px; /* Altura fixa */
+    object-fit: cover; /* Corta a imagem mantendo proporção */
+    border-radius: 10px; /* Bordas arredondadas */
+    margin-bottom: 10px; /* Espaço abaixo da imagem */
   }
   
   /* Título do livro */
   .book-card h3 {
-    font-size:1.1rem; margin:5px 0 10px; color: var(--black); /* Fonte e margem */
+    font-size: 1.1rem; /* Tamanho da fonte */
+    margin: 5px 0 10px; /* Espaço acima e abaixo */
+    color: var(--black); /* Cor preta */
   }
   
   /* Autor e ISBN */
   .book-card p {
-    font-size:0.9rem; margin:3px 0; color:#4a0033; /* Fonte e cor */
+    font-size: 0.9rem; /* Tamanho da fonte menor */
+    margin: 3px 0; /* Espaçamento vertical */
+    color: #4a0033; /* Cor vinho escuro */
   }
   
-  /* Botão registrar livro */
+  /* Botão registrar livro no card */
   .register-btn {
-    margin-top:15px; padding:4px 15px; background:rgba(255,146,201,0.95); /* Estilo */
-    color: var(--black); border:none; border-radius:22px; font-weight:500; /* Bordas e fonte */
-    cursor:pointer; transition:background-color 0.3s ease; width:100%; /* Interação */
+    margin-top: 15px; /* Espaço acima */
+    padding: 4px 15px; /* Espaçamento interno */
+    background: rgba(255, 146, 201, 0.95); /* Fundo rosa */
+    color: var(--black); /* Texto preto */
+    border: none; /* Sem borda */
+    border-radius: 22px; /* Bordas arredondadas */
+    font-weight: 500; /* Peso médio */
+    cursor: pointer; /* Cursor de clique */
+    transition: background-color 0.3s ease; /* Transição suave */
+    width: 100%; /* Largura total */
   }
   
   /* Hover no botão registrar */
-  .register-btn:hover {background: var(--pink-dark);} /* Cor rosa escura */
+  .register-btn:hover {
+    background: var(--pink-dark); /* Fundo rosa escuro */
+  }
   
   /* Caixa de busca */
   .search-box {
-    display:inline-flex; align-items:center; gap:10px; margin-bottom:30px; /* Layout */
+    display: inline-flex; /* Layout inline flexível */
+    align-items: center; /* Alinha verticalmente */
+    gap: 10px; /* Espaçamento entre itens */
+    margin-bottom: 30px; /* Espaço abaixo */
   }
   
   /* Input texto da busca */
-  .search-box input[type=text], #query {
-    padding:10px 40px; font-size:16px; border:1px solid #ccc; border-radius:5px; width:280px; /* Estilo */
+  .search-box input[type=text],
+  #query {
+    padding: 10px 40px; /* Espaçamento interno */
+    font-size: 16px; /* Tamanho da fonte */
+    border: 1px solid #ccc; /* Borda cinza */
+    border-radius: 5px; /* Bordas arredondadas */
+    width: 280px; /* Largura fixa */
   }
   
   /* Select da busca */
   .search-box select {
-    padding:10px; font-size:16px; border-radius:5px; border:1px solid #ccc; /* Estilo */
+    padding: 10px; /* Espaçamento interno */
+    font-size: 16px; /* Tamanho da fonte */
+    border-radius: 5px; /* Bordas arredondadas */
+    border: 1px solid #ccc; /* Borda cinza */
   }
   
   /* Botão da busca */
   .search-box button {
-    padding:10px 20px; font-size:16px; background: var(--white); color:#333; /* Estilo */
-    border:1px solid #999; border-radius:5px; cursor:pointer; transition:all 0.3s ease; /* Interação */
+    padding: 10px 20px; /* Espaçamento interno */
+    font-size: 16px; /* Tamanho da fonte */
+    background: var(--white); /* Fundo branco */
+    color: #333; /* Cor do texto */
+    border: none; /* Sem borda */
+    border-radius: 10px; /* Bordas arredondadas */
+    cursor: pointer; /* Cursor de clique */
+    box-shadow: 0 2px 8px rgba(255, 105, 180, 0.3); /* Sombra rosa suave */
+    transition: 0.3s ease; /* Transição suave */
   }
   
   /* Hover no botão da busca */
-  .search-box button:hover {background:#f2f2f2;} /* Fundo cinza */
-  
-  /* Mensagens */
-  .message {
-    margin:20px auto; color:green; font-weight:bold; /* Mensagem positiva */
+  .search-box button:hover {
+    background: var(--pink-dark); /* Fundo rosa escuro */
+    color: var(--white); /* Texto branco */
   }
   
-  /* Mensagem de erro */
-  .error {
-    margin-top:20px; color:red; font-weight:bold; /* Mensagem negativa */
+  /* Loader spinner */
+  .loader {
+    border: 7px solid #f3f3f3; /* Borda clara */
+    border-top: 7px solid var(--pink-dark); /* Borda superior rosa escura */
+    border-radius: 50%; /* Círculo */
+    width: 40px; /* Largura */
+    height: 40px; /* Altura */
+    animation: spin 1.2s linear infinite; /* Animação giratória */
+    margin: 0 auto 40px auto; /* Centralizado e espaço abaixo */
+  }
+  
+  /* Animação do spinner */
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
   }
   

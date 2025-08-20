@@ -33,6 +33,25 @@ $emprestimos = $pdo->query($sql)->fetchAll();
 <meta charset="UTF-8">
 <title>Ver Empréstimos</title>
 <link rel="stylesheet" href="styles.css">
+<style>
+    /* Estilo para o dropdown */
+    select.status {
+        padding: 5px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+        font-weight: bold;
+        color: white;
+    }
+    /* Verde para devolvido */
+    .status.devolvido {
+        background-color: #4CAF50;
+    }
+    /* Vermelho para aguardando */
+    .status.aguardando {
+        background-color: #f44336;
+    }
+</style>
 </head>
 <body>
 
@@ -64,6 +83,7 @@ $emprestimos = $pdo->query($sql)->fetchAll();
                 <th>Livro</th>
                 <th>Data de Empréstimo</th>
                 <th>Data de Devolução</th>
+                <th>Status</th>
                 <th>Ações</th>
             </tr>
         </thead>
@@ -81,6 +101,12 @@ $emprestimos = $pdo->query($sql)->fetchAll();
                         : '<em>Não devolvido</em>' ?>
                 </td>
                 <td>
+                    <select class="status aguardando" onchange="mudarCor(this)">
+                        <option value="Aguardando">Aguardando</option>
+                        <option value="Devolvido">Devolvido</option>
+                    </select>
+                </td>
+                <td>
                     <form method="POST" onsubmit="return confirm('Excluir este empréstimo?');">
                         <input type="hidden" name="excluir_id" value="<?= $e['id'] ?>">
                         <button type="submit" class="botao-excluir">Excluir</button>
@@ -92,6 +118,18 @@ $emprestimos = $pdo->query($sql)->fetchAll();
     </table>
     <?php endif; ?>
 </div>
+
+<script>
+    function mudarCor(select) {
+        if (select.value === "Devolvido") {
+            select.classList.remove("aguardando");
+            select.classList.add("devolvido");
+        } else {
+            select.classList.remove("devolvido");
+            select.classList.add("aguardando");
+        }
+    }
+</script>
 
 </body>
 </html>

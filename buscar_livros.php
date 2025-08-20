@@ -100,20 +100,67 @@ if (isset($_GET['busca_local'])) {
     <title>Buscar Livros</title>
     <link rel="stylesheet" href="styles.css" />
     <style>
-        body { font-family: sans-serif; background: #f0f0f0; }
+        body { font-family: sans-serif; background: #ffc9df; margin: 0; }
         h1 { text-align: center; }
-        .search-box { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; }
+
+        .search-box { 
+            display: flex; 
+            justify-content: center; 
+            gap: 10px; 
+            margin-bottom: 20px; 
+        }
         input, select, button { padding: 10px; font-size: 1rem; }
         button { background: #06c; color: #fff; border: none; cursor: pointer; transition: background 0.3s; }
         button:hover { background: #049; }
-        .results { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; padding: 0 20px 40px; }
-        .book-card { background: #fff; padding: 15px; text-align: center; border-radius: 6px; box-shadow: 0 2px 6px rgb(0 0 0 / 0.1); }
-        .book-card img { max-width: 128px; height: auto; margin-bottom: 10px; }
-        .register-btn { margin-top: 10px; background: #28a745; color: #fff; border: none; padding: 10px 15px; cursor: pointer; border-radius: 4px; font-size: 1rem; transition: background 0.3s; }
+
+        /* Agora usando flexbox para deixar os livros lado a lado */
+        .results { 
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 0 20px 40px;
+            justify-content: center;
+        }
+        .book-card { 
+            background: #fff; 
+            padding: 15px; 
+            text-align: center; 
+            border-radius: 6px; 
+            box-shadow: 0 2px 6px rgb(0 0 0 / 0.1);
+            flex: 1 1 250px;
+            max-width: 280px;
+        }
+        .book-card img { 
+            max-width: 128px; 
+            height: auto; 
+            margin-bottom: 10px; 
+        }
+        .register-btn { 
+            margin-top: 10px; 
+            background: #28a745; 
+            color: #fff; 
+            border: none; 
+            padding: 10px 15px; 
+            cursor: pointer; 
+            border-radius: 4px; 
+            font-size: 1rem; 
+            transition: background 0.3s; 
+        }
         .register-btn:hover { background: #218838; }
         .message { text-align: center; color: green; margin-bottom: 20px; font-weight: bold; }
         .error { text-align: center; color: red; margin-bottom: 20px; font-weight: bold; }
-        #loadMoreBtn { display: block; margin: 0 auto 40px; padding: 10px 20px; font-size: 1rem; background: #06c; color: white; border: none; cursor: pointer; border-radius: 4px; transition: background 0.3s; }
+        #loadMoreBtn { 
+            display: block; 
+            margin: 0 auto 40px; 
+            padding: 10px 20px; 
+            font-size: 1rem; 
+            background: #06c; 
+            color: white; 
+            border: none; 
+            cursor: pointer; 
+            border-radius: 4px; 
+            transition: background 0.3s; 
+        }
         #loadMoreBtn:hover { background: #049; }
     </style>
 </head>

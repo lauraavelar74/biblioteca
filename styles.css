@@ -36,7 +36,7 @@
     display: flex; /* Usar flexbox para organizar itens */
     flex-direction: column; /* Empilhar itens verticalmente */
     align-items: center; /* Centraliza horizontalmente os itens */
-    box-shadow: 3px 0 15px var(--shadow-pink); /* Sombra na borda direita */
+    box-shadow: #ff69b400; /* Sombra na borda direita */
   }
   
   /* Mensagem "Bem Vindo" na sidebar */
@@ -410,7 +410,7 @@
   .search-box button {
     padding: 10px 20px; /* Espaçamento interno */
     font-size: 16px; /* Tamanho da fonte */
-    background: var(--white); /* Fundo branco */
+    background: #ff97c1; /* Fundo branco */
     color: #333; /* Cor do texto */
     border: none; /* Sem borda */
     border-radius: 10px; /* Bordas arredondadas */

@@ -55,7 +55,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     <!-- Conteúdo principal -->
     <div class="main-content">
-        <h1>Cadastro de Aluno</h1>
+        <h1>Registrar Aluno</h1>
 
         <?php if ($msg): ?>
             <div class="message"><?= htmlspecialchars($msg) ?></div>
@@ -71,7 +71,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <label for="email">Email:</label>
             <input type="email" id="email" name="email" required>
 
-            <button type="submit">Salvar</button>
+            <button type="submit">registrar</button>
             <a class="voltar" href="painel.php">Voltar</a>
         </form>
     </div>
